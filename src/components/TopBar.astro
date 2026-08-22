@@ -1,0 +1,10 @@
+---
+import { site } from "@/data/site";
+import Icon from "./Icon.astro";
+---
+<div class="topbar">
+  <div class="shell topbar-inner">
+    <span class="availability"><span class="live-dot"></span> Atención urgente · disponibilidad por confirmar</span>
+    <span><Icon name="pin" size={13} /> {site.coverage.join(" · ")}</span>
+  </div>
+</div>

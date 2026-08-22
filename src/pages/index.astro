@@ -1,0 +1,53 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import TopBar from "@/components/TopBar.astro";
+import Header from "@/components/Header.astro";
+import Hero from "@/components/Hero.astro";
+import Services from "@/components/Services.astro";
+import Process from "@/components/Process.astro";
+import Coverage from "@/components/Coverage.astro";
+import Testimonials from "@/components/Testimonials.astro";
+import FAQ from "@/components/FAQ.astro";
+import ContactForm from "@/components/ContactForm.astro";
+import Footer from "@/components/Footer.astro";
+import WhatsAppButton from "@/components/WhatsAppButton.astro";
+---
+<BaseLayout>
+  <TopBar /><Header />
+  <main><Hero /><Services /><Process /><Coverage /><Testimonials /><section class="section contact-section" id="contacto"><div class="shell contact-grid"><FAQ /><ContactForm /></div></section></main>
+  <Footer /><WhatsAppButton />
+  <script>
+    const menuButton = document.querySelector<HTMLButtonElement>("[data-menu-button]");
+    const menu = document.querySelector<HTMLElement>("[data-menu]");
+    const closeMenu = () => { menu?.classList.remove("open"); menuButton?.setAttribute("aria-expanded", "false"); };
+    menuButton?.addEventListener("click", () => { const open = !menu?.classList.contains("open"); menu?.classList.toggle("open", open); menuButton.setAttribute("aria-expanded", String(open)); });
+    menu?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") { closeMenu(); menuButton?.focus(); } });
+
+    document.querySelectorAll<HTMLButtonElement>("[data-faq-button]").forEach((button) => button.addEventListener("click", () => {
+      const answer = document.getElementById(button.getAttribute("aria-controls") ?? "");
+      const open = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!open)); answer?.classList.toggle("open", !open);
+    }));
+
+    const serviceSelect = document.querySelector<HTMLSelectElement>("[data-service-select]");
+    document.querySelectorAll<HTMLElement>("[data-service]").forEach((link) => link.addEventListener("click", () => { if (serviceSelect) serviceSelect.value = link.dataset.service ?? ""; }));
+
+    const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const status = form.querySelector<HTMLElement>("[data-form-status]");
+      if (!form.checkValidity()) { form.reportValidity(); if (status) status.textContent = "Completa todos los campos obligatorios."; return; }
+      const data = new FormData(form); const whatsapp = form.dataset.whatsapp;
+      if (!whatsapp) { if (status) status.textContent = "El número de WhatsApp del negocio está pendiente de confirmación. Tus datos no fueron enviados ni guardados."; return; }
+      const message = `Hola HIDROTEX, soy ${data.get("nombre")}. Necesito ${data.get("servicio")} en ${data.get("zona")}. Problema: ${data.get("problema")}. Mi WhatsApp es ${data.get("telefono")}.`;
+      window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+      if (status) status.textContent = "WhatsApp se abrió con tu solicitud. El servicio queda sujeto a confirmación.";
+    });
+
+    if (!(matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      const observer = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); } }), { threshold: .12 });
+      document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+    } else document.querySelectorAll(".reveal").forEach((element) => element.classList.add("visible"));
+  </script>
+</BaseLayout>

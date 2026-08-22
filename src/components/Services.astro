@@ -1,0 +1,19 @@
+---
+import { site } from "@/data/site";
+import Icon from "./Icon.astro";
+---
+<section class="section services-section" id="servicios">
+  <div class="shell">
+    <div class="section-heading reveal">
+      <div><p class="eyebrow">Soluciones precisas</p><h2>Plomería bien hecha.<br /><em>Desde la primera visita.</em></h2></div>
+      <p>Explicamos el problema, cotizamos antes de comenzar y cuidamos el área de trabajo al terminar.</p>
+    </div>
+    <div class="services-grid">
+      {site.services.map((service, index) => <article class="service-card reveal">
+        <div class="service-top"><span>{String(index + 1).padStart(2, "0")}</span><Icon name={service.icon} size={23} /></div>
+        <h3>{service.title}</h3><p>{service.description}</p>
+        <a href="#contacto" data-service={service.title}>Solicitar servicio <Icon name="arrow" size={15} /></a>
+      </article>)}
+    </div>
+  </div>
+</section>

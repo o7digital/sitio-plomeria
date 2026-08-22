@@ -1,0 +1,48 @@
+---
+import "@/styles/global.css";
+import { site } from "@/data/site";
+type Props = { title?: string; description?: string };
+const title = Astro.props.title ?? "Plomero en Texcoco | HIDROTEX Plomería técnica";
+const description = Astro.props.description ?? "Servicios de plomería en Texcoco, CDMX, Estado de México y Morelos: fugas, destapes, instalaciones, boilers, bombas y mantenimiento.";
+const canonical = new URL(Astro.url.pathname, site.canonical);
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Plumber",
+  name: site.name,
+  description,
+  url: canonical.href,
+  areaServed: site.coverage.map((name) => ({ "@type": "AdministrativeArea", name })),
+  address: { "@type": "PostalAddress", addressLocality: "Texcoco", addressRegion: "Estado de México", addressCountry: "MX" },
+  availableLanguage: "es-MX",
+  priceRange: "Cotización previa",
+};
+---
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b1b2a" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={site.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content={`${site.canonical}/og-hidrotex.webp`} />
+    <meta property="og:image:alt" content="Servicio profesional de plomería HIDROTEX" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${site.canonical}/og-hidrotex.webp`} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

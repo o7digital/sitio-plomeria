@@ -1,0 +1,8 @@
+---
+import { site } from "@/data/site";
+import Icon from "./Icon.astro";
+---
+<div class="faq-wrap reveal">
+  <p class="eyebrow">Preguntas frecuentes</p><h2>Todo claro antes de <em>abrir la llave.</em></h2>
+  <div class="faq-list">{site.faq.map((item, index) => <div class="faq-item"><h3><button type="button" aria-expanded={index === 0 ? "true" : "false"} aria-controls={`faq-answer-${index}`} data-faq-button><span>{item.question}</span><Icon name="down" size={18} /></button></h3><div class:list={["faq-answer", { open: index === 0 }]} id={`faq-answer-${index}`}><p>{item.answer}</p></div></div>)}</div>
+</div>

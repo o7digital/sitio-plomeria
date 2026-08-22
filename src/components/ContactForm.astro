@@ -1,0 +1,16 @@
+---
+import { site } from "@/data/site";
+import Icon from "./Icon.astro";
+---
+<div class="contact-card reveal">
+  <p class="eyebrow">Agenda tu servicio</p><h2>Cuéntanos qué está pasando.</h2><p>Comparte los datos del servicio. Se abrirá WhatsApp con el mensaje listo cuando el número del negocio esté confirmado.</p>
+  <form class="contact-form" data-contact-form data-whatsapp={site.whatsappNumber} novalidate>
+    <div class="field"><label for="name">Nombre <span>*</span></label><input id="name" name="nombre" autocomplete="name" required placeholder="Tu nombre" /></div>
+    <div class="field"><label for="phone">WhatsApp <span>*</span></label><input id="phone" name="telefono" type="tel" autocomplete="tel" required placeholder="Tu número" /></div>
+    <div class="field"><label for="zone">Zona <span>*</span></label><select id="zone" name="zona" required><option value="">Selecciona una zona</option>{site.coverage.map((zone) => <option value={zone}>{zone}</option>)}</select></div>
+    <div class="field"><label for="service">Tipo de servicio <span>*</span></label><select id="service" name="servicio" required data-service-select><option value="">Selecciona un servicio</option>{site.services.map((service) => <option value={service.title}>{service.title}</option>)}</select></div>
+    <div class="field field-wide"><label for="issue">Descripción del problema <span>*</span></label><textarea id="issue" name="problema" required rows="4" placeholder="Ej. fuga bajo el lavabo, destape de drenaje…"></textarea></div>
+    <button class="button button-water" type="submit"><Icon name="send" size={16} />Solicitar por WhatsApp</button>
+    <p class="form-note" data-form-status role="status" aria-live="polite">No se enviará ni guardará información en este sitio.</p>
+  </form>
+</div>

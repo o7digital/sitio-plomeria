@@ -1,0 +1,14 @@
+---
+import { site, whatsappUrl } from "@/data/site";
+const whatsapp = whatsappUrl("Hola, necesito un servicio de plomería. Mi ubicación es: ");
+---
+<footer class="footer">
+  <div class="shell">
+    <div class="footer-main">
+      <div><a class="brand brand-light" href="#inicio"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M12 3C9 7.2 6 10.2 6 14a6 6 0 0 0 12 0c0-3.8-3-6.8-6-11Z"/></svg></span><span><strong>{site.name}</strong><small>{site.tagline}</small></span></a><p>Servicio de plomería desde Texcoco para hogares, negocios y administradores.</p></div>
+      <div><h2>Explorar</h2><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a href="#cobertura">Cobertura</a><a href="#contacto">Contacto</a></div>
+      <div><h2>Contacto</h2><span>{site.phoneDisplay}</span><a href={whatsapp ?? "#contacto"}>WhatsApp</a><span>{site.hours}</span><span>{site.address}</span></div>
+    </div>
+    <div class="footer-bottom"><span>© {new Date().getFullYear()} {site.name}. Información comercial por confirmar.</span><span>{site.base}</span></div>
+  </div>
+</footer>

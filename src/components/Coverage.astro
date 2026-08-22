@@ -1,0 +1,18 @@
+---
+import { site, whatsappUrl } from "@/data/site";
+import Icon from "./Icon.astro";
+const url = whatsappUrl("Hola, necesito confirmar cobertura de servicio. Mi ubicación es: ");
+---
+<section class="section coverage-section" id="cobertura">
+  <div class="shell coverage-grid">
+    <div class="coverage-map reveal" role="img" aria-label="Cobertura desde Texcoco hacia Ciudad de México, Estado de México y Morelos">
+      <div class="map-grid"></div><div class="map-route"></div>
+      <span class="map-pin pin-base">Texcoco <small>Base</small></span><span class="map-pin pin-cdmx">CDMX</span><span class="map-pin pin-morelos">Morelos</span><span class="map-pin pin-edomex">Edo. Méx.</span>
+    </div>
+    <div class="coverage-copy reveal"><p class="eyebrow">Cobertura amplia</p><h2>Salimos desde Texcoco. <em>Llegamos donde nos necesitas.</em></h2><p>Atención programada en zonas seleccionadas. El tiempo de llegada se confirma según ubicación, horario y disponibilidad.</p>
+      <div class="zone-list">{site.coverage.map((zone) => <span><Icon name="check" size={14} />{zone}</span>)}</div>
+      <div class="info-note"><Icon name="pin" size={19} /><span>Comparte tu ubicación para confirmar cobertura y tiempo estimado.</span></div>
+      <a class="button button-copper" href={url ?? "#contacto"}><Icon name="pin" size={16} />Confirmar mi zona</a>
+    </div>
+  </div>
+</section>

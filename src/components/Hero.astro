@@ -1,0 +1,29 @@
+---
+import { Image } from "astro:assets";
+import hero from "@/assets/hidrotex-plomero.webp";
+import { site, whatsappUrl } from "@/data/site";
+import Icon from "./Icon.astro";
+const whatsapp = whatsappUrl("Hola, necesito un servicio de plomería. Mi ubicación es: ");
+---
+<section class="hero" id="inicio">
+  <div class="hero-image" aria-hidden="true"><Image src={hero} alt="" width={1439} height={810} format="webp" quality={84} loading="eager" fetchpriority="high" /></div>
+  <div class="shell hero-inner">
+    <div class="hero-copy reveal">
+      <div class="pill"><Icon name="shield" size={15} /> Diagnóstico claro · Cotización previa</div>
+      <p class="eyebrow">Plomería residencial y comercial</p>
+      <h1>Cuando el agua no espera, <em>nosotros tampoco.</em></h1>
+      <p class="hero-lead">Atención profesional desde Texcoco para fugas, instalaciones, destapes y mantenimiento en CDMX, Estado de México y Morelos.</p>
+      <div class="hero-actions">
+        <a class="button button-water" href={whatsapp ?? "#contacto"}><Icon name="message" size={17} /> Cotizar por WhatsApp</a>
+        <a class="button button-outline" href="#servicios">Ver servicios <Icon name="arrow" size={16} /></a>
+      </div>
+      {!site.whatsappNumber && <p class="pending-note">WhatsApp se activará al confirmar el número del negocio.</p>}
+    </div>
+    <div class="hero-meta" aria-label="Características del servicio">
+      <div><strong>Urgencias</strong><span>Disponibilidad por confirmar</span></div>
+      <div><strong>4 zonas</strong><span>Cobertura metropolitana</span></div>
+      <div><strong>Claro</strong><span>Cotización antes de iniciar</span></div>
+    </div>
+  </div>
+  <a class="scroll-note" href="#servicios"><span></span>Descubrir</a>
+</section>

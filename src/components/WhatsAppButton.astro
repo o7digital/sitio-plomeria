@@ -1,0 +1,6 @@
+---
+import { whatsappUrl } from "@/data/site";
+import Icon from "./Icon.astro";
+const url = whatsappUrl("Hola, necesito un servicio de plomería. Mi ubicación es: ");
+---
+{url && <a class="whatsapp-float" href={url} aria-label="Solicitar servicio por WhatsApp"><Icon name="message" size={21} /><span>WhatsApp</span></a>}

@@ -1,0 +1,13 @@
+---
+const steps = [
+  ["Nos escribes", "Comparte ubicación, fotos o video del problema por WhatsApp."],
+  ["Evaluamos", "Identificamos la urgencia y coordinamos una visita según tu zona."],
+  ["Cotizamos", "Recibes una explicación clara y el costo antes de iniciar."],
+  ["Resolvemos", "Ejecutamos el trabajo, verificamos y cuidamos el espacio."],
+];
+---
+<section class="section process-section" id="proceso">
+  <div class="shell"><p class="eyebrow reveal">Sin sorpresas</p><h2 class="reveal">Un proceso simple,<br /><em>una solución duradera.</em></h2>
+    <div class="process-grid">{steps.map((step, index) => <article class="process-step reveal"><span>{String(index + 1).padStart(2, "0")}</span><h3>{step[0]}</h3><p>{step[1]}</p></article>)}</div>
+  </div>
+</section>
